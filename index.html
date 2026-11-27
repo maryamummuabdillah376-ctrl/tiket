@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventix - Ticketing Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- <link rel="stylesheet" href="style.css"> -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+    :root {
+    --primary: #2563eb;
+    --secondary: #1d4ed8;
+    --light-blue: #dbeafe;
+    --dark: #172554;
+    --text: #475569;
+    --background: #f8fafc;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark);
+    background: var(--background);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 2px 15px rgba(0,0,0,.06);
+    transition: .3s;
+}
+
+.nav-container {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo i {
+    margin-right: 5px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-link {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary);
+}
+
+.btn-login {
+    background: var(--primary);
+    color: white;
+    padding: 10px 23px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 25px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background:
+        linear-gradient(120deg, rgba(15,40,100,.93), rgba(37,99,235,.72)),
+        url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1800')
+        center/cover fixed;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15,23,42,.35), transparent);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 90px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    max-width: 750px;
+    font-size: clamp(35px, 5vw, 62px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #93c5fd;
+}
+
+.hero-content > p {
+    max-width: 650px;
+    color: #e2e8f0;
+    font-size: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 13px 23px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-primary:hover {
+    background: var(--secondary);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+    padding: 12px 23px;
+    border-radius: 8px;
+    transition: .3s;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--primary);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 65px;
+    margin-top: 65px;
+}
+
+.hero-stats h3 {
+    font-size: 26px;
+}
+
+.hero-stats p {
+    font-size: 13px;
+    color: #dbeafe;
+}
+
+/* SEARCH */
+
+.search-section {
+    position: relative;
+    z-index: 5;
+    margin-top: -35px;
+}
+
+.search-box {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(15,23,42,.1);
+    display: flex;
+    gap: 15px;
+}
+
+.search-input {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+}
+
+.search-input i {
+    color: var(--primary);
+}
+
+.search-input input {
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 12px 0;
+}
+
+.search-box select {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    color: var(--text);
+    background: white;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-label {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(25px, 4vw, 35px);
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #64748b;
+}
+
+/* CATEGORIES */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 30px 15px;
+    border-radius: 13px;
+    text-align: center;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category-card i {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.category-card h3 {
+    font-size: 17px;
+}
+
+.category-card p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.category-card:hover,
+.category-card.selected {
+    background: var(--light-blue);
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+/* EVENTS */
+
+.events-section {
+    background: #eff6ff;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(15,23,42,.06);
+    transition: .3s;
+}
+
+.event-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(15,23,42,.12);
+}
+
+.event-image {
+    height: 210px;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.event-card:hover img {
+    transform: scale(1.08);
+}
+
+.event-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--primary);
+    color: white;
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.event-info {
+    padding: 20px;
+}
+
+.event-category {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.event-info h3 {
+    margin: 7px 0 12px;
+    font-size: 18px;
+}
+
+.event-info p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 5px 0;
+}
+
+.event-info p i {
+    width: 20px;
+    color: var(--primary);
+}
+
+.event-bottom {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 17px;
+    padding-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.event-bottom strong {
+    color: var(--primary);
+}
+
+.btn-detail {
+    background: var(--light-blue);
+    color: var(--primary);
+    padding: 7px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.no-results {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+}
+
+/* TESTIMONIAL */
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.testimonial-card {
+    background: white;
+    padding: 30px;
+    border-radius: 13px;
+    border: 1px solid #e2e8f0;
+}
+
+.stars {
+    color: #f59e0b;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.testimonial-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.testimonial-card h4 {
+    font-size: 16px;
+}
+
+.testimonial-card span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* FAQ */
+
+.faq-section {
+    background: #eff6ff;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: auto;
+}
+
+.faq-list details {
+    background: white;
+    border-radius: 9px;
+    padding: 20px;
+    margin-bottom: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.faq-list summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.faq-list details p {
+    color: #64748b;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-form {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 13px;
+    box-shadow: 0 5px 25px rgba(15,23,42,.06);
+}
+
+.contact-form input,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary);
+}
+
+.contact-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #10234d;
+    color: white;
+    padding-top: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.footer-logo {
+    color: white;
+}
+
+.footer-grid p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.footer-grid h3 {
+    margin-bottom: 15px;
+}
+
+.footer-grid a:not(.logo) {
+    display: block;
+    color: #cbd5e1;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding: 20px;
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .nav-menu {
+        gap: 13px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
+    .event-grid,
+    .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: white;
+        box-shadow: 0 8px 15px rgba(0,0,0,.08);
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-menu.show {
+        display: flex;
+    }
+
+    .nav-link,
+    .btn-login {
+        display: block;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .hero {
+        min-height: 700px;
+        background-attachment: scroll;
+    }
+
+    .hero-stats {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .hero-stats h3 {
+        font-size: 20px;
+    }
+
+    .hero-stats p {
+        font-size: 11px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-input {
+        min-height: 45px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .event-grid,
+    .testimonial-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+}   
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+    <div class="container nav-container">
+        <a href="#home" class="logo">
+            <i class="fa-solid fa-ticket"></i> Eventix
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="#home" class="nav-link active">Beranda</a>
+            <a href="#categories" class="nav-link">Kategori</a>
+            <a href="#events" class="nav-link">Event</a>
+            <a href="#testimonials" class="nav-link">Testimoni</a>
+            <a href="#contact" class="nav-link">Contact Us</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+            <a href="user/user_login.html" class="btn-login">Login</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content" data-aos="fade-up">
+        <span class="hero-badge">
+            <i class="fa-solid fa-star"></i>
+            Platform Tiket Event Terpercaya
+        </span>
+
+        <h1>
+            Temukan Event Favoritmu
+            <span>Dalam Satu Tempat!</span>
+        </h1>
+
+        <p>
+            Jelajahi berbagai acara menarik, mulai dari konser,
+            seminar, festival hingga kegiatan komunitas.
+            Pesan tiket dengan mudah, cepat, dan aman.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#events" class="btn-primary">
+                Jelajahi Event <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#categories" class="btn-outline">
+                Lihat Kategori
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <h3>100+</h3>
+                <p>Event Tersedia</p>
+            </div>
+            <div>
+                <h3>5.000+</h3>
+                <p>Pengguna</p>
+            </div>
+            <div>
+                <h3>10.000+</h3>
+                <p>Tiket Terjual</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SEARCH -->
+<section class="search-section">
+    <div class="container">
+        <div class="search-box">
+            <div class="search-input">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput"
+                    placeholder="Cari nama event...">
+            </div>
+
+            <select id="locationFilter">
+                <option value="">Semua Lokasi</option>
+                <option value="Jakarta">Jakarta</option>
+                <option value="Makassar">Makassar</option>
+                <option value="Bandung">Bandung</option>
+                <option value="Surabaya">Surabaya</option>
+            </select>
+
+            <button id="searchBtn" class="btn-primary">
+                Cari Event
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORY SECTION -->
+<section class="section categories-section" id="categories">
+    <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+            <span class="section-label">KATEGORI</span>
+            <h2>Temukan Event Sesuai Minatmu</h2>
+            <p>Pilih kategori acara yang paling kamu sukai.</p>
+        </div>
+
+        <div class="category-grid">
+            <button class="category-card" data-category="Konser">
+                <i class="fa-solid fa-music"></i>
+                <h3>Konser</h3>
+                <p>Musik dan hiburan</p>
+            </button>
+
+            <button class="category-card" data-category="Seminar">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <h3>Seminar</h3>
+                <p>Belajar dan wawasan</p>
+            </button>
+
+            <button class="category-card" data-category="Festival">
+                <i class="fa-solid fa-masks-theater"></i>
+                <h3>Festival</h3>
+                <p>Seni dan budaya</p>
+            </button>
+
+            <button class="category-card" data-category="Olahraga">
+                <i class="fa-solid fa-futbol"></i>
+                <h3>Olahraga</h3>
+                <p>Kompetisi dan pertandingan</p>
+            </button>
+
+            <button class="category-card" data-category="Workshop">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3>Workshop</h3>
+                <p>Pelatihan keterampilan</p>
+            </button>
+
+            <button class="category-card" data-category="Komunitas">
+                <i class="fa-solid fa-people-group"></i>
+                <h3>Komunitas</h3>
+                <p>Kegiatan bersama</p>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED EVENTS -->
+<section class="section events-section" id="events">
+    <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+            <span class="section-label">FEATURED EVENTS</span>
+            <h2>Event Unggulan</h2>
+            <p>Jangan lewatkan acara menarik pilihan kami.</p>
+        </div>
+
+        <div class="event-grid" id="eventGrid">
+
+            <article class="event-card" data-category="Konser" data-location="Jakarta">
+                <div class="event-image">
+                    <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800" alt="Konser musik">
+                    <span class="event-tag">Populer</span>
+                </div>
+                <div class="event-info">
+                    <span class="event-category">Konser</span>
+                    <h3>Music Festival 2026</h3>
+                    <p><i class="fa-regular fa-calendar"></i> 20 Desember 2026</p>
+                    <p><i class="fa-solid fa-location-dot"></i> Jakarta</p>
+                    <div class="event-bottom">
+                        <strong>Rp150.000</strong>
+                        <a href="detail-event.html?id=1" class="btn-detail">Detail</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="event-card" data-category="Seminar" data-location="Makassar">
+                <div class="event-image">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800" alt="Seminar teknologi">
+                    <span class="event-tag">Terbaru</span>
+                </div>
+                <div class="event-info">
+                    <span class="event-category">Seminar</span>
+                    <h3>Technology Innovation</h3>
+                    <p><i class="fa-regular fa-calendar"></i> 25 Desember 2026</p>
+                    <p><i class="fa-solid fa-location-dot"></i> Makassar</p>
+                    <div class="event-bottom">
+                        <strong>Rp75.000</strong>
+                        <a href="detail-event.html?id=2" class="btn-detail">Detail</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="event-card" data-category="Festival" data-location="Bandung">
+                <div class="event-image">
+                    <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800" alt="Festival">
+                </div>
+                <div class="event-info">
+                    <span class="event-category">Festival</span>
+                    <h3>Creative Art Festival</h3>
+                    <p><i class="fa-regular fa-calendar"></i> 28 Desember 2026</p>
+                    <p><i class="fa-solid fa-location-dot"></i> Bandung</p>
+                    <div class="event-bottom">
+                        <strong>Rp100.000</strong>
+                        <a href="detail-event.html?id=3" class="btn-detail">Detail</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="event-card" data-category="Olahraga" data-location="Surabaya">
+                <div class="event-image">
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800" alt="Olahraga">
+                </div>
+                <div class="event-info">
+                    <span class="event-category">Olahraga</span>
+                    <h3>Sport Competition</h3>
+                    <p><i class="fa-regular fa-calendar"></i> 30 Desember 2026</p>
+                    <p><i class="fa-solid fa-location-dot"></i> Surabaya</p>
+                    <div class="event-bottom">
+                        <strong>Rp50.000</strong>
+                        <a href="detail-event.html?id=4" class="btn-detail">Detail</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="event-card" data-category="Workshop" data-location="Makassar">
+                <div class="event-image">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" alt="Workshop">
+                </div>
+                <div class="event-info">
+                    <span class="event-category">Workshop</span>
+                    <h3>Digital Skill Workshop</h3>
+                    <p><i class="fa-regular fa-calendar"></i> 5 Januari 2027</p>
+                    <p><i class="fa-solid fa-location-dot"></i> Makassar</p>
+                    <div class="event-bottom">
+                        <strong>Rp80.000</strong>
+                        <a href="detail-event.html?id=5" class="btn-detail">Detail</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="event-card" data-category="Komunitas" data-location="Jakarta">
+                <div class="event-image">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800" alt="Komunitas">
+                </div>
+                <div class="event-info">
+                    <span class="event-category">Komunitas</span>
+                    <h3>Community Gathering</h3>
+                    <p><i class="fa-regular fa-calendar"></i> 10 Januari 2027</p>
+                    <p><i class="fa-solid fa-location-dot"></i> Jakarta</p>
+                    <div class="event-bottom">
+                        <strong>Gratis</strong>
+                        <a href="detail-event.html?id=6" class="btn-detail">Detail</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <p id="noResults" class="no-results" hidden>
+            Event tidak ditemukan. Coba kata kunci lain.
+        </p>
+    </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="section testimonials-section" id="testimonials">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-label">TESTIMONI</span>
+            <h2>Apa Kata Pengguna Kami?</h2>
+            <p>Pengalaman pengguna menggunakan Eventix.</p>
+        </div>
+
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Pemesanan tiket sangat mudah dan prosesnya cepat. Saya sangat terbantu."</p>
+                <h4>Andi Pratama</h4>
+                <span>Pengguna Eventix</span>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Tampilan website sangat bagus dan informasi event mudah ditemukan."</p>
+                <h4>Siti Rahma</h4>
+                <span>Pengguna Eventix</span>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Saya bisa melihat berbagai acara dan memesan tiket dengan praktis."</p>
+                <h4>Fajar Ramadhan</h4>
+                <span>Pengguna Eventix</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-label">FAQ</span>
+            <h2>Pertanyaan yang Sering Diajukan</h2>
+        </div>
+
+        <div class="faq-list">
+            <details>
+                <summary>Bagaimana cara membeli tiket?</summary>
+                <p>Pilih event yang diinginkan, buka detail event, kemudian isi formulir pemesanan.</p>
+            </details>
+
+            <details>
+                <summary>Apakah saya bisa melihat tiket yang sudah dipesan?</summary>
+                <p>Ya. Masuk ke akun pengguna dan buka halaman My Tickets.</p>
+            </details>
+
+            <details>
+                <summary>Apakah pembayaran di website ini sungguhan?</summary>
+                <p>Versi proyek ini menggunakan simulasi pembayaran untuk keperluan demonstrasi.</p>
+            </details>
+
+            <details>
+                <summary>Bagaimana cara menghubungi admin?</summary>
+                <p>Gunakan formulir Contact Us atau informasi kontak yang tersedia.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-label">CONTACT US</span>
+            <h2>Hubungi Kami</h2>
+            <p>Kami siap membantu menjawab pertanyaanmu.</p>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+            <input type="text" id="contactName" placeholder="Nama lengkap" required>
+            <input type="email" id="contactEmail" placeholder="Email" required>
+            <input type="text" id="contactSubject" placeholder="Subjek" required>
+            <textarea id="contactMessage" placeholder="Tulis pesanmu..." required></textarea>
+            <button type="submit" class="btn-primary">Kirim Pesan</button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-grid">
+        <div>
+            <a href="#home" class="logo footer-logo">
+                <i class="fa-solid fa-ticket"></i> Eventix
+            </a>
+            <p>Platform pemesanan tiket event yang mudah, praktis, dan terpercaya.</p>
+        </div>
+
+        <div>
+            <h3>Navigasi</h3>
+            <a href="#home">Beranda</a>
+            <a href="#events">Event</a>
+            <a href="#categories">Kategori</a>
+            <a href="#faq">FAQ</a>
+        </div>
+
+        <div>
+            <h3>Akun</h3>
+            <a href="user/user_login.html">Login User</a>
+            <a href="admin/admin_login.html">Login Admin</a>
+        </div>
+
+        <div>
+            <h3>Kontak</h3>
+            <p><i class="fa-solid fa-envelope"></i> info@eventix.com</p>
+            <p><i class="fa-solid fa-phone"></i> 0812-3456-7890</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Eventix - Ticketing Management System. All Rights Reserved.</p>
+    </div>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- <script src="script.js"></script> -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+    // AOS ANIMATION
+    if (typeof AOS !== "undefined") {
+        AOS.init({
+            duration: 900,
+            once: true,
+            offset: 
+        });
+    }
+
+    // MOBILE NAVBAR
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    menuToggle.addEventListener("click", function () {
+        navMenu.classList.toggle("show");
+    });
+
+    // CLOSE MENU AFTER CLICK
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.addEventListener("click", function () {
+            navMenu.classList.remove("show");
+        });
+    });
+
+    // NAVBAR SCROLLSPY
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    function updateScrollSpy() {
+        let current = "";
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 150;
+
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute("id");
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove("active");
+
+            if (link.getAttribute("href") === "#" + current) {
+                link.classList.add("active");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", updateScrollSpy);
+    updateScrollSpy();
+
+    // EVENT SEARCH AND FILTER
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const locationFilter = document.getElementById("locationFilter");
+    const eventCards = document.querySelectorAll(".event-card");
+    const categoryButtons = document.querySelectorAll(".category-card");
+    const noResults = document.getElementById("noResults");
+
+    let selectedCategory = "";
+
+    function filterEvents() {
+        const keyword = searchInput.value.toLowerCase().trim();
+        const location = locationFilter.value;
+
+        let visibleCount = 0;
+
+        eventCards.forEach(card => {
+            const title = card.querySelector("h3").textContent.toLowerCase();
+            const category = card.dataset.category;
+            const cardLocation = card.dataset.location;
+
+            const matchesSearch = title.includes(keyword);
+            const matchesCategory = !selectedCategory ||
+                category === selectedCategory;
+            const matchesLocation = !location ||
+                cardLocation === location;
+
+            const show = matchesSearch &&
+                matchesCategory &&
+                matchesLocation;
+
+            card.style.display = show ? "block" : "none";
+
+            if (show) visibleCount++;
+        });
+
+        noResults.hidden = visibleCount !== 0;
+    }
+
+    searchBtn.addEventListener("click", filterEvents);
+
+    searchInput.addEventListener("input", filterEvents);
+    locationFilter.addEventListener("change", filterEvents);
+
+    searchInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            filterEvents();
+        }
+    });
+
+    // CATEGORY FILTER
+    categoryButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            const category = button.dataset.category;
+
+            if (selectedCategory === category) {
+                selectedCategory = "";
+            } else {
+                selectedCategory = category;
+            }
+
+            categoryButtons.forEach(item => {
+                item.classList.remove("selected");
+            });
+
+            if (selectedCategory) {
+                button.classList.add("selected");
+            }
+
+            filterEvents();
+
+            document.getElementById("events").scrollIntoView({
+                behavior: "smooth"
+            });
+        });
+    });
+
+    // CONTACT FORM
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("contactName").value.trim();
+        const email = document.getElementById("contactEmail").value.trim();
+        const subject = document.getElementById("contactSubject").value.trim();
+        const message = document.getElementById("contactMessage").value.trim();
+
+        if (!name || !email || !subject || !message) {
+            alert("Mohon lengkapi semua formulir.");
+            return;
+        }
+
+        alert("Terima kasih " + name +
+            "! Pesan kamu berhasil diproses dalam simulasi website.");
+
+        contactForm.reset();
+    });
+
+});
+</script>
+</body>
+</html>
